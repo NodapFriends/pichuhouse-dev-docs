@@ -1,0 +1,959 @@
+/**
+ * PichuHouse Design System
+ * 키워드: 퍼스널컬러 노랑 (Sunshine Yellow) · 자연 (Meadow Sprout & Warm Cream) · 활기찬 & 귀여운 (Bouncy, Rounded, Cheek Coral)
+ *
+ * [접근성 설계 원칙]
+ * - 밝은 노랑(#FFD43B / #FFE066)은 알약 배경·배지·강조 밑줄·카드 보더 등 면적/장식 요소에 아낌없이 사용하고,
+ *   그 위의 글씨는 따뜻한 다크 차콜(#241F17, 명도 대비 11.4:1+)로 짝지어 선명하게 표현한다.
+ * - 밝은 배경 위 본문 인라인 링크 텍스트는 올리브색으로 탁해지지 않도록 따뜻한 허니 앰버(#8F5600, 대비 5.8:1+)로 휴-시프트하고,
+ *   밝은 노랑 밑줄/하이라이트를 더해 노랑 정체성과 WCAG 2.1 AA 가독성을 동시에 만족시킨다.
+ */
+
+/* ==========================================================================
+   1. Reference & Semantic Tokens (Light Mode)
+   ========================================================================== */
+:root {
+  /* Reference Palette — Pichu Sunshine Yellow */
+  --pichu-yellow-50: #fffdf2;
+  --pichu-yellow-100: #fff6cc;
+  --pichu-yellow-200: #ffec99;
+  --pichu-yellow-300: #ffe066;
+  --pichu-yellow-400: #ffd43b;
+  --pichu-yellow-500: #fcc419;
+  --pichu-yellow-600: #f0a500;
+  --pichu-amber-700: #a66500;
+  --pichu-amber-800: #8f5600;
+  --pichu-amber-900: #6b3f00;
+
+  /* Reference Palette — Natural Meadow Green (자연) */
+  --pichu-leaf-50: #eefbee;
+  --pichu-leaf-100: #d3f9d8;
+  --pichu-leaf-300: #69db7c;
+  --pichu-leaf-500: #40c057;
+  --pichu-leaf-600: #2f9e44;
+  --pichu-leaf-800: #1e6f30;
+
+  /* Reference Palette — Pichu Cheek Coral (귀여운 생기 포인트, <=5%) */
+  --pichu-cheek-50: #fff0f3;
+  --pichu-cheek-300: #ff8fa3;
+  --pichu-cheek-400: #ff758f;
+  --pichu-cheek-700: #b82547;
+
+  /* Reference Palette — Warm Timber & Sunlight Cream Neutrals */
+  --pichu-ink-900: #241f17;
+  --pichu-ink-700: #453c2e;
+  --pichu-ink-500: #6b5e49;
+
+  /* Semantic Surface & Border Tokens */
+  --pichu-bg-canvas: #fffdf6;
+  --pichu-bg-elevated: #ffffff;
+  --pichu-bg-subtle: #fcf7e6;
+  --pichu-bg-sidebar: #fbf6e4;
+  --pichu-bg-navbar: rgba(255, 252, 240, 0.88);
+  --pichu-border: #ede2c4;
+  --pichu-border-strong: #e3d19f;
+  --pichu-shadow-sm: 0 3px 10px rgba(120, 82, 0, 0.06);
+  --pichu-shadow-md: 0 8px 24px rgba(120, 82, 0, 0.09);
+  --pichu-shadow-pop: 0 6px 18px rgba(240, 165, 0, 0.22);
+
+  /* Semantic Interactive / Pill Tokens */
+  --pichu-pill-hover-bg: #fff2b8;
+  --pichu-pill-active-bg: #ffe066;
+  --pichu-pill-active-border: #f5b800;
+  --pichu-pill-active-ink: #241f17;
+  --pichu-link-underline: #ffd43b;
+  --pichu-link-hover-bg: rgba(255, 224, 102, 0.36);
+
+  /* Code & Table Tokens */
+  --pichu-inline-code-bg: #fff4c7;
+  --pichu-inline-code-border: #f2da84;
+  --pichu-inline-code-ink: #5e3700;
+  --pichu-table-head-bg: #fff2ba;
+  --pichu-table-stripe-bg: #fffaf0;
+  --pichu-table-hover-bg: #fff5cc;
+  --pichu-mermaid-bg: #ffffff;
+
+  /* Infima Core Overrides */
+  --ifm-color-primary: #8f5600;
+  --ifm-color-primary-dark: #804d00;
+  --ifm-color-primary-darker: #784800;
+  --ifm-color-primary-darkest: #633b00;
+  --ifm-color-primary-light: #a16100;
+  --ifm-color-primary-lighter: #ad6800;
+  --ifm-color-primary-lightest: #c77800;
+
+  --ifm-background-color: var(--pichu-bg-canvas);
+  --ifm-background-surface-color: var(--pichu-bg-elevated);
+  --ifm-font-color-base: var(--pichu-ink-900);
+  --ifm-font-color-secondary: var(--pichu-ink-500);
+  --ifm-heading-color: var(--pichu-ink-900);
+  --ifm-link-color: #8a5200;
+  --ifm-link-hover-color: #5c3600;
+
+  /* Typography & Friendly Geometry */
+  --pichu-font-display: 'Fredoka', 'Jua', 'Noto Sans KR', system-ui, sans-serif;
+  --ifm-font-family-base: 'Noto Sans KR', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ifm-heading-font-family: 'Fredoka', 'Noto Sans KR', system-ui, sans-serif;
+  --ifm-font-family-monospace: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  --ifm-heading-font-weight: 700;
+  --ifm-code-font-size: 90%;
+  --ifm-global-radius: 14px;
+  --ifm-card-border-radius: 18px;
+  --ifm-alert-border-radius: 16px;
+  --ifm-button-border-radius: 999px;
+  --ifm-code-border-radius: 7px;
+  --ifm-pre-border-radius: 16px;
+
+  /* Navbar & Menu */
+  --ifm-navbar-height: 4rem;
+  --ifm-navbar-background-color: var(--pichu-bg-navbar);
+  --ifm-navbar-shadow: 0 2px 12px rgba(120, 82, 0, 0.06);
+  --ifm-menu-color: var(--pichu-ink-700);
+  --ifm-menu-color-active: var(--pichu-pill-active-ink);
+  --ifm-menu-color-background-active: var(--pichu-pill-active-bg);
+  --ifm-menu-color-background-hover: var(--pichu-pill-hover-bg);
+  --ifm-menu-link-padding-vertical: 0.45rem;
+  --ifm-menu-link-padding-horizontal: 0.8rem;
+  --ifm-toc-border-color: var(--pichu-border);
+  --ifm-hr-background-color: var(--pichu-border);
+
+  --docusaurus-highlighted-code-line-bg: rgba(255, 212, 59, 0.28);
+
+  /* @easyops-cn/docusaurus-search-local Theme Variables */
+  --search-local-modal-background: #fffdf6;
+  --search-local-modal-shadow: 0 14px 36px rgba(80, 54, 0, 0.18);
+  --search-local-hit-background: #ffffff;
+  --search-local-hit-shadow: 0 2px 6px rgba(120, 82, 0, 0.07);
+  --search-local-hit-color: #241f17;
+  --search-local-hit-active-color: #241f17;
+  --search-local-highlight-color: #d98a00;
+  --search-local-muted-color: #6b5e49;
+}
+
+/* ==========================================================================
+   2. Dark Mode Semantic Tokens (따뜻한 밤 숲 오두막 + 반짝이는 피츄 노랑)
+   ========================================================================== */
+[data-theme='dark'] {
+  --pichu-bg-canvas: #16140f;
+  --pichu-bg-elevated: #201d16;
+  --pichu-bg-subtle: #262219;
+  --pichu-bg-sidebar: #1a1711;
+  --pichu-bg-navbar: rgba(26, 23, 17, 0.88);
+  --pichu-border: #352f22;
+  --pichu-border-strong: #4d432e;
+  --pichu-shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.28);
+  --pichu-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.38);
+  --pichu-shadow-pop: 0 6px 20px rgba(255, 216, 77, 0.16);
+
+  --pichu-pill-hover-bg: rgba(255, 216, 77, 0.12);
+  --pichu-pill-active-bg: rgba(255, 216, 77, 0.2);
+  --pichu-pill-active-border: rgba(255, 216, 77, 0.45);
+  --pichu-pill-active-ink: #ffe066;
+  --pichu-link-underline: rgba(255, 216, 77, 0.55);
+  --pichu-link-hover-bg: rgba(255, 216, 77, 0.16);
+
+  --pichu-inline-code-bg: rgba(255, 216, 77, 0.13);
+  --pichu-inline-code-border: rgba(255, 216, 77, 0.26);
+  --pichu-inline-code-ink: #ffe58f;
+  --pichu-table-head-bg: #2b2519;
+  --pichu-table-stripe-bg: #1c1913;
+  --pichu-table-hover-bg: #292419;
+  --pichu-mermaid-bg: #201d16;
+
+  --ifm-color-primary: #ffd84d;
+  --ifm-color-primary-dark: #ffd029;
+  --ifm-color-primary-darker: #ffcc17;
+  --ifm-color-primary-darkest: #e0ae00;
+  --ifm-color-primary-light: #ffe070;
+  --ifm-color-primary-lighter: #ffe482;
+  --ifm-color-primary-lightest: #fff0b8;
+
+  --ifm-background-color: var(--pichu-bg-canvas);
+  --ifm-background-surface-color: var(--pichu-bg-elevated);
+  --ifm-font-color-base: #f7f2e4;
+  --ifm-font-color-secondary: #c2b79f;
+  --ifm-heading-color: #fff9eb;
+  --ifm-link-color: #ffd84d;
+  --ifm-link-hover-color: #ffe885;
+
+  --ifm-navbar-background-color: var(--pichu-bg-navbar);
+  --ifm-navbar-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+  --ifm-menu-color: #d6cbb4;
+  --ifm-menu-color-active: var(--pichu-pill-active-ink);
+  --ifm-menu-color-background-active: var(--pichu-pill-active-bg);
+  --ifm-menu-color-background-hover: var(--pichu-pill-hover-bg);
+  --ifm-toc-border-color: var(--pichu-border);
+  --ifm-hr-background-color: var(--pichu-border);
+
+  --docusaurus-highlighted-code-line-bg: rgba(255, 216, 77, 0.16);
+
+  --search-local-modal-background: #1d1a13;
+  --search-local-modal-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  --search-local-hit-background: #27231a;
+  --search-local-hit-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  --search-local-hit-color: #f7f2e4;
+  --search-local-hit-active-color: #241f17;
+  --search-local-highlight-color: #ffd84d;
+  --search-local-muted-color: #b8ad96;
+}
+
+/* ==========================================================================
+   3. Base Canvas, Selection & Accessibility
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--pichu-bg-canvas);
+  background-image:
+    radial-gradient(ellipse 70% 340px at 18% 0%, rgba(255, 224, 102, 0.18), transparent 70%),
+    radial-gradient(ellipse 55% 280px at 85% 0%, rgba(105, 219, 124, 0.1), transparent 70%);
+  background-repeat: no-repeat;
+}
+
+[data-theme='dark'] body {
+  background-image:
+    radial-gradient(ellipse 70% 340px at 18% 0%, rgba(255, 216, 77, 0.07), transparent 70%),
+    radial-gradient(ellipse 55% 280px at 85% 0%, rgba(64, 192, 87, 0.05), transparent 70%);
+}
+
+::selection {
+  background-color: #ffe066;
+  color: #241f17;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2.5px solid #f59f00;
+  outline-offset: 2px;
+}
+
+[data-theme='dark'] a:focus-visible,
+[data-theme='dark'] button:focus-visible,
+[data-theme='dark'] input:focus-visible {
+  outline-color: #ffd84d;
+}
+
+/* ==========================================================================
+   4. Navbar & Local Search Bar (유리질 크림 바 + 통통한 알약 탭)
+   ========================================================================== */
+.navbar {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1.5px solid var(--pichu-border);
+  padding: 0.45rem 1.1rem;
+}
+
+.navbar__brand {
+  gap: 0.55rem;
+  margin-right: 0.9rem;
+}
+
+.navbar__logo {
+  height: 2.25rem;
+  width: 2.25rem;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-theme='dark'] .navbar__logo img {
+  filter: drop-shadow(0 0 1.5px rgba(255, 243, 191, 0.72));
+}
+
+.navbar__brand:hover .navbar__logo {
+  transform: translateY(-2px) rotate(-5deg) scale(1.06);
+}
+
+.navbar__title {
+  font-family: var(--pichu-font-display);
+  font-weight: 700;
+  font-size: 1.26rem;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.navbar__title::after {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffd43b 45%, #40c057 100%);
+  box-shadow: 0 0 0 2px rgba(255, 212, 59, 0.3);
+}
+
+.navbar__item.navbar__link {
+  border-radius: 999px;
+  padding: 0.34rem 0.78rem;
+  margin: 0 0.12rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.navbar__item.navbar__link:hover {
+  background-color: var(--pichu-pill-hover-bg);
+  color: var(--ifm-font-color-base);
+}
+
+.navbar__item.navbar__link.navbar__link--active {
+  background-color: var(--pichu-pill-active-bg);
+  color: var(--pichu-pill-active-ink);
+  box-shadow: inset 0 0 0 1.5px var(--pichu-pill-active-border);
+  font-weight: 700;
+}
+
+/* Local Search Input */
+.navbar__search-input {
+  border-radius: 999px !important;
+  background-color: var(--pichu-bg-elevated) !important;
+  border: 1.5px solid var(--pichu-border-strong) !important;
+  color: var(--ifm-font-color-base) !important;
+  padding-left: 2.2rem !important;
+  padding-right: 4.2rem !important;
+  height: 2.25rem !important;
+  font-size: 0.88rem !important;
+  box-shadow: inset 0 1px 2px rgba(120, 82, 0, 0.04);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+@media (max-width: 1220px) {
+  .navbar__item.navbar__link {
+    padding: 0.3rem 0.56rem;
+    font-size: 0.86rem;
+  }
+  .navbar__search-input {
+    padding-right: 0.9rem !important;
+    width: 9.5rem !important;
+  }
+  div[class*='searchHintContainer'] {
+    display: none !important;
+  }
+}
+
+.navbar__search-input:focus {
+  border-color: #f59f00 !important;
+  box-shadow: 0 0 0 3px rgba(255, 212, 59, 0.35) !important;
+}
+
+/* Search dropdown active hit background */
+div[class*='suggestion'][class*='cursor'] {
+  background-color: #ffe066 !important;
+  color: #241f17 !important;
+}
+
+/* ==========================================================================
+   5. Sidebar & Table of Contents (아늑한 내추럴 사이드바 + 노란 알약 메뉴)
+   ========================================================================== */
+.theme-doc-sidebar-container {
+  background-color: var(--pichu-bg-sidebar);
+  border-right: 1.5px solid var(--pichu-border) !important;
+}
+
+.menu {
+  padding: 0.85rem 0.75rem 1.5rem !important;
+  font-weight: 500;
+}
+
+.menu__list-item:not(:first-child) {
+  margin-top: 0.22rem;
+}
+
+.menu__link {
+  border-radius: 12px;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.16s ease;
+}
+
+.menu__link:hover {
+  background-color: var(--pichu-pill-hover-bg);
+  color: var(--ifm-font-color-base);
+}
+
+.menu__link--active:not(.menu__link--sublist) {
+  background-color: var(--pichu-pill-active-bg);
+  color: var(--pichu-pill-active-ink);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1.5px var(--pichu-pill-active-border);
+}
+
+.menu__list-item-collapsible {
+  border-radius: 12px;
+}
+
+.menu__list-item-collapsible:hover {
+  background-color: var(--pichu-pill-hover-bg) !important;
+}
+
+.menu__link--sublist-caret::after,
+.menu__caret::before {
+  background-size: 1.5rem 1.5rem;
+  opacity: 0.72;
+}
+
+/* Sidebar Collapse Button */
+button[class*='collapseSidebarButton'] {
+  background-color: var(--pichu-bg-subtle) !important;
+  border-top: 1.5px solid var(--pichu-border) !important;
+}
+
+/* Right TOC */
+.table-of-contents {
+  border-left: 2px solid var(--pichu-border);
+  font-size: 0.84rem;
+}
+
+.table-of-contents__link {
+  border-radius: 8px;
+  padding: 0.2rem 0.5rem;
+  display: block;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.table-of-contents__link:hover {
+  background-color: var(--pichu-pill-hover-bg);
+  color: var(--ifm-font-color-base);
+}
+
+.table-of-contents__link--active {
+  background-color: var(--pichu-pill-active-bg);
+  color: var(--pichu-pill-active-ink) !important;
+  font-weight: 700;
+}
+
+/* Breadcrumbs */
+.breadcrumbs__link {
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+}
+
+.breadcrumbs__item--active .breadcrumbs__link {
+  background-color: var(--pichu-pill-active-bg);
+  color: var(--pichu-pill-active-ink);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   6. Intro Hero Banner & Quick Jump Cards (docs/intro.md)
+   ========================================================================== */
+.pichu-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.65rem 1.85rem;
+  margin-bottom: 1.75rem;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 92% 18%, rgba(105, 219, 124, 0.24) 0%, transparent 45%),
+    radial-gradient(circle at 80% 88%, rgba(255, 117, 143, 0.16) 0%, transparent 42%),
+    linear-gradient(135deg, #fff9db 0%, #fff3bf 55%, #f3fce8 100%);
+  border: 2px solid #f7d665;
+  box-shadow: var(--pichu-shadow-md);
+}
+
+[data-theme='dark'] .pichu-hero {
+  background:
+    radial-gradient(circle at 92% 18%, rgba(64, 192, 87, 0.16) 0%, transparent 48%),
+    radial-gradient(circle at 80% 88%, rgba(255, 117, 143, 0.12) 0%, transparent 45%),
+    linear-gradient(135deg, #272114 0%, #231f16 60%, #1c2419 100%);
+  border-color: #574926;
+}
+
+.pichu-hero__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.pichu-hero__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.7rem;
+}
+
+.pichu-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.pichu-badge--yellow {
+  background-color: #ffd43b;
+  color: #241f17;
+  border: 1px solid #f0b400;
+}
+
+.pichu-badge--leaf {
+  background-color: #d3f9d8;
+  color: #1b5e2a;
+  border: 1px solid #8ce99a;
+}
+
+.pichu-badge--cheek {
+  background-color: #ffe3e8;
+  color: #9e1c3b;
+  border: 1px solid #ffa8b8;
+}
+
+[data-theme='dark'] .pichu-badge--leaf {
+  background-color: rgba(64, 192, 87, 0.2);
+  color: #8ce99a;
+  border-color: rgba(105, 219, 124, 0.35);
+}
+
+[data-theme='dark'] .pichu-badge--cheek {
+  background-color: rgba(255, 117, 143, 0.18);
+  color: #ff9ebb;
+  border-color: rgba(255, 143, 163, 0.35);
+}
+
+.pichu-hero__subtitle {
+  margin: 0.4rem 0 1rem;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--pichu-ink-700);
+}
+
+.pichu-hero__subtitle p {
+  margin: 0;
+}
+
+[data-theme='dark'] .pichu-hero__subtitle {
+  color: #dfd5be;
+}
+
+.pichu-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.pichu-hero__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.48rem 1rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition:
+    transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.pichu-hero__btn--primary {
+  background-color: #ffd43b;
+  color: #241f17 !important;
+  border: 1.5px solid #e6a800;
+  box-shadow: 0 3px 0 #e0a100;
+}
+
+.pichu-hero__btn--primary:hover {
+  background-color: #ffdd57;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(240, 165, 0, 0.32);
+}
+
+.pichu-hero__btn--secondary {
+  background-color: var(--pichu-bg-elevated);
+  color: var(--ifm-font-color-base) !important;
+  border: 1.5px solid var(--pichu-border-strong);
+}
+
+.pichu-hero__btn--secondary:hover {
+  border-color: #ffd43b;
+  background-color: var(--pichu-pill-hover-bg);
+  transform: translateY(-2px);
+}
+
+.pichu-hero__mascot {
+  flex-shrink: 0;
+  width: 92px;
+  height: 92px;
+  padding: 0.65rem;
+  border-radius: 24px;
+  background-color: rgba(255, 255, 255, 0.72);
+  border: 2px solid rgba(245, 184, 0, 0.45);
+  box-shadow: 0 6px 18px rgba(180, 120, 0, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-theme='dark'] .pichu-hero__mascot {
+  background: radial-gradient(circle at 50% 42%, #fff8dc 0%, #ffe680 100%);
+  border-color: #ffd43b;
+  box-shadow: 0 6px 20px rgba(255, 212, 59, 0.22);
+}
+
+.pichu-hero:hover .pichu-hero__mascot {
+  transform: translateY(-3px) rotate(4deg) scale(1.04);
+}
+
+.pichu-hero__mascot img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .pichu-hero {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    padding: 1.35rem;
+  }
+  .pichu-hero__mascot {
+    width: 68px;
+    height: 68px;
+    border-radius: 18px;
+  }
+}
+
+/* ==========================================================================
+   7. Markdown Typography, Headings & Sunny Links
+   ========================================================================== */
+.markdown {
+  line-height: 1.72;
+}
+
+.markdown h1:first-child {
+  font-size: 2.05rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.1rem;
+}
+
+.markdown h2 {
+  font-size: 1.48rem;
+  letter-spacing: -0.015em;
+  margin-top: 2.35rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.48rem;
+  border-bottom: 2px solid var(--pichu-border);
+  position: relative;
+}
+
+.markdown h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 3.5rem;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffd43b 0%, #40c057 100%);
+}
+
+.markdown h3 {
+  font-size: 1.18rem;
+  margin-top: 1.7rem;
+}
+
+/* 본문 링크: 가독성 높은 허니 앰버 글씨 + 산뜻한 노랑 밑줄/하이라이트 */
+.markdown a:not(.card):not(.hash-link):not([class*='pichu-']) {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--pichu-link-underline);
+  text-decoration-thickness: 2.4px;
+  text-underline-offset: 3px;
+  border-radius: 4px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.markdown a:not(.card):not(.hash-link):not([class*='pichu-']):hover {
+  background-color: var(--pichu-link-hover-bg);
+  text-decoration-color: #f59f00;
+}
+
+/* ==========================================================================
+   8. Inline Code & Code Blocks
+   ========================================================================== */
+.markdown :not(pre) > code {
+  background-color: var(--pichu-inline-code-bg);
+  border: 1px solid var(--pichu-inline-code-border);
+  color: var(--pichu-inline-code-ink);
+  border-radius: 7px;
+  padding: 0.13rem 0.42rem;
+  margin: 0 0.12em;
+  font-weight: 600;
+}
+
+div[class*='codeBlockContainer'] {
+  border-radius: 16px !important;
+  border: 1.5px solid var(--pichu-border) !important;
+  box-shadow: var(--pichu-shadow-sm) !important;
+  overflow: hidden;
+}
+
+div[class*='codeBlockTitle'] {
+  background-color: var(--pichu-bg-subtle) !important;
+  border-bottom: 1.5px solid var(--pichu-border) !important;
+  font-weight: 700 !important;
+  color: var(--ifm-font-color-base) !important;
+}
+
+/* ==========================================================================
+   9. Reference Tables (둥근 모서리 + 버터옐로우 헤더 + 호버 하이라이트)
+   ========================================================================== */
+.markdown table {
+  font-size: 0.92rem;
+  display: block;
+  overflow-x: auto;
+  width: fit-content;
+  max-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1.5px solid var(--pichu-border-strong);
+  border-radius: 15px;
+  background-color: var(--pichu-bg-elevated);
+  box-shadow: var(--pichu-shadow-sm);
+  margin: 1.15rem 0 1.5rem;
+}
+
+.markdown table thead tr {
+  background-color: var(--pichu-table-head-bg);
+  border: 0;
+}
+
+.markdown table th {
+  white-space: nowrap;
+  font-weight: 700;
+  color: var(--ifm-font-color-base);
+  border: 0;
+  border-bottom: 2px solid var(--pichu-border-strong);
+  padding: 0.72rem 0.95rem;
+}
+
+.markdown table th:first-child,
+.markdown table td:first-child {
+  min-width: 7.8rem;
+}
+
+.markdown table th:not(:last-child),
+.markdown table td:not(:last-child) {
+  border-right: 1px solid var(--pichu-border);
+}
+
+.markdown table td {
+  border: 0;
+  border-bottom: 1px solid var(--pichu-border);
+  padding: 0.68rem 0.95rem;
+}
+
+.markdown table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.markdown table tbody tr:nth-child(2n) {
+  background-color: var(--pichu-table-stripe-bg);
+}
+
+.markdown table tbody tr:hover {
+  background-color: var(--pichu-table-hover-bg);
+}
+
+/* ==========================================================================
+   10. Admonitions (자연 새싹 Tip · 햇살 Warning · 볼터치 Danger · 맑은 Info)
+   ========================================================================== */
+.theme-admonition {
+  border-radius: 16px !important;
+  border: 1.5px solid var(--pichu-border-strong) !important;
+  border-left-width: 6px !important;
+  box-shadow: var(--pichu-shadow-sm) !important;
+  padding: 1rem 1.2rem !important;
+}
+
+/* Tip -> 자연 새싹 그린 */
+.alert--success {
+  --ifm-alert-background-color: #eefbee;
+  --ifm-alert-background-color-highlight: rgba(64, 192, 87, 0.15);
+  --ifm-alert-border-color: #40c057;
+  --ifm-alert-foreground-color: #1b4323;
+}
+
+[data-theme='dark'] .alert--success {
+  --ifm-alert-background-color: #19281d;
+  --ifm-alert-border-color: #51cf66;
+  --ifm-alert-foreground-color: #e6f9ea;
+}
+
+/* Warning -> 피츄 선샤인 앰버 */
+.alert--warning {
+  --ifm-alert-background-color: #fff9db;
+  --ifm-alert-background-color-highlight: rgba(255, 212, 59, 0.22);
+  --ifm-alert-border-color: #f59f00;
+  --ifm-alert-foreground-color: #3d2800;
+}
+
+[data-theme='dark'] .alert--warning {
+  --ifm-alert-background-color: #292211;
+  --ifm-alert-border-color: #ffd43b;
+  --ifm-alert-foreground-color: #fff4cc;
+}
+
+/* Info -> 산뜻한 하늘/이슬 */
+.alert--info {
+  --ifm-alert-background-color: #eef8ff;
+  --ifm-alert-background-color-highlight: rgba(51, 154, 240, 0.14);
+  --ifm-alert-border-color: #339af0;
+  --ifm-alert-foreground-color: #15344d;
+}
+
+[data-theme='dark'] .alert--info {
+  --ifm-alert-background-color: #16232e;
+  --ifm-alert-border-color: #4dabf7;
+  --ifm-alert-foreground-color: #e3f2fd;
+}
+
+/* Danger -> 피츄 볼터치 코랄 베리 */
+.alert--danger {
+  --ifm-alert-background-color: #fff0f3;
+  --ifm-alert-background-color-highlight: rgba(255, 117, 143, 0.15);
+  --ifm-alert-border-color: #ff6b8b;
+  --ifm-alert-foreground-color: #4a1220;
+}
+
+[data-theme='dark'] .alert--danger {
+  --ifm-alert-background-color: #2b181d;
+  --ifm-alert-border-color: #ff8fa3;
+  --ifm-alert-foreground-color: #ffe3e8;
+}
+
+/* Note / Secondary -> 따뜻한 오트 크림 */
+.alert--secondary {
+  --ifm-alert-background-color: #faf5e4;
+  --ifm-alert-border-color: #c9b37e;
+  --ifm-alert-foreground-color: #2d261b;
+}
+
+[data-theme='dark'] .alert--secondary {
+  --ifm-alert-background-color: #242017;
+  --ifm-alert-border-color: #8c7b56;
+  --ifm-alert-foreground-color: #efe7d4;
+}
+
+/* ==========================================================================
+   11. Mermaid Diagrams, Category Cards & Pagination
+   ========================================================================== */
+.docusaurus-mermaid-container {
+  background-color: var(--pichu-mermaid-bg);
+  border: 1.5px solid var(--pichu-border);
+  border-radius: 18px;
+  padding: 1.25rem 1rem;
+  margin: 1.25rem 0 1.6rem;
+  box-shadow: var(--pichu-shadow-sm);
+  text-align: center;
+  overflow-x: auto;
+}
+
+/* Generated-index Category Cards & Prev/Next Pagination Cards */
+.card,
+.pagination-nav__link {
+  background-color: var(--pichu-bg-elevated) !important;
+  border: 1.5px solid var(--pichu-border-strong) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--pichu-shadow-sm) !important;
+  transition:
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 0.2s ease,
+    box-shadow 0.2s ease !important;
+}
+
+.card:hover,
+.pagination-nav__link:hover {
+  transform: translateY(-3px);
+  border-color: #ffd43b !important;
+  box-shadow: var(--pichu-shadow-pop) !important;
+}
+
+.card p[class*='cardDescription'] {
+  white-space: normal !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.5;
+}
+
+.pagination-nav__sublabel {
+  font-weight: 600;
+  color: var(--ifm-font-color-secondary);
+}
+
+.pagination-nav__label {
+  font-weight: 700;
+  color: var(--ifm-link-color);
+}
+
+/* ==========================================================================
+   12. Footer (아늑한 우드랜드 코코아 푸터 + 노랑·새싹 상단 포인트 바)
+   ========================================================================== */
+.footer,
+.footer--dark {
+  --ifm-footer-background-color: #1f1b14;
+  --ifm-footer-color: #ded4be;
+  --ifm-footer-title-color: #ffe066;
+  --ifm-footer-link-color: #d6cbb4;
+  --ifm-footer-link-hover-color: #ffd84d;
+  position: relative;
+  border-top: 3px solid transparent;
+  background-image:
+    linear-gradient(#1f1b14, #1f1b14),
+    linear-gradient(90deg, #ffd43b 0%, #69db7c 50%, #ff8fa3 78%, #ffd43b 100%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+.footer__title {
+  font-family: var(--pichu-font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+}
+
+.footer__copyright {
+  color: #a39780;
+  font-size: 0.86rem;
+  margin-top: 1.5rem;
+}
+
+/* ==========================================================================
+   13. Reduced Motion Support
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .card:hover,
+  .pagination-nav__link:hover,
+  .pichu-hero__btn:hover,
+  .navbar__brand:hover .navbar__logo,
+  .pichu-hero:hover .pichu-hero__mascot {
+    transform: none !important;
+  }
+}

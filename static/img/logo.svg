@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="PichuHouse">
+  <defs>
+    <linearGradient id="pichuWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF08A"/>
+      <stop offset="55%" stop-color="#FFD84D"/>
+      <stop offset="100%" stop-color="#FFC419"/>
+    </linearGradient>
+    <linearGradient id="pichuLeaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#69DB7C"/>
+      <stop offset="100%" stop-color="#2F9E44"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 피츄 왼쪽 귀 (검은 다이아 귀 끝 + 노란 안쪽 귀) -->
+  <path d="M15 26 L4.5 14.5 Q3.5 13.2 4.4 11.8 L8.8 4.8 Q9.8 3.3 11.4 4.1 L20.8 9.2 Q22 9.9 22.4 11.3 L25 21 Z"
+        fill="#262018" stroke="#262018" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M16.2 24.2 L10.8 17.8 L14.5 12.6 L22.2 18.8 Z"
+        fill="#FFE066"/>
+
+  <!-- 피츄 오른쪽 귀 -->
+  <path d="M49 26 L59.5 14.5 Q60.5 13.2 59.6 11.8 L55.2 4.8 Q54.2 3.3 52.6 4.1 L43.2 9.2 Q42 9.9 41.6 11.3 L39 21 Z"
+        fill="#262018" stroke="#262018" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M47.8 24.2 L53.2 17.8 L49.5 12.6 L41.8 18.8 Z"
+        fill="#FFE066"/>
+
+  <!-- 지붕 꼭대기 자연 새싹 -->
+  <path d="M32 15.5 Q32 11.5 32 9.5" fill="none" stroke="#262018" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M32 11.2 C27.5 11.2 24.5 8.2 25.2 5.2 C28.4 4.8 31.5 7.2 32 11.2 Z"
+        fill="url(#pichuLeaf)" stroke="#262018" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M32 11.5 C35.8 11.2 38.4 8.8 38 6.2 C35.2 6 32.6 8 32 11.5 Z"
+        fill="#8CE99A" stroke="#262018" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- 아늑한 둥근 집 본체 -->
+  <path d="M11 28.5 L32 14.8 L53 28.5 L53 51 Q53 58.5 45.5 58.5 L18.5 58.5 Q11 58.5 11 51 Z"
+        fill="url(#pichuWall)" stroke="#262018" stroke-width="2.8" stroke-linejoin="round"/>
+
+  <!-- 통통한 처마 지붕 라인 -->
+  <path d="M7.5 30.8 L29.6 15.6 Q32 14 34.4 15.6 L56.5 30.8"
+        fill="none" stroke="#262018" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M7.5 30.8 L29.6 15.6 Q32 14 34.4 15.6 L56.5 30.8"
+        fill="none" stroke="#FFA903" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 반짝이는 눈 -->
+  <circle cx="22.5" cy="35.8" r="3.2" fill="#262018"/>
+  <circle cx="21.4" cy="34.6" r="1.15" fill="#FFFFFF"/>
+  <circle cx="41.5" cy="35.8" r="3.2" fill="#262018"/>
+  <circle cx="40.4" cy="34.6" r="1.15" fill="#FFFFFF"/>
+
+  <!-- 발그레한 피츄 볼터치 -->
+  <ellipse cx="16.4" cy="41.8" rx="4.1" ry="3.2" fill="#FF758F"/>
+  <ellipse cx="47.6" cy="41.8" rx="4.1" ry="3.2" fill="#FF758F"/>
+
+  <!-- 귀여운 미소 -->
+  <path d="M29.4 38.6 Q32 41.2 34.6 38.6"
+        fill="none" stroke="#262018" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- 아늑한 아치형 오두막 문 -->
+  <path d="M26.8 58.5 L26.8 51.2 A5.2 5.2 0 0 1 37.2 51.2 L37.2 58.5 Z"
+        fill="#9C5A1A" stroke="#262018" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="34.3" cy="53.4" r="1.15" fill="#FFF08A"/>
+</svg>

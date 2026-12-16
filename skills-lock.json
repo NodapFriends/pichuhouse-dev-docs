@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "documentation-generation-doc-generate": {
+      "commit": "27a9346ce806aff20f88e620f2a709881c18f90f",
+      "computedHash": "cb2ef1676dfa3fd9bc71183f4e1180bb4ba7ef46313b5dd2f6325700570dacc7",
+      "skillPath": "skills/documentation-generation-doc-generate/SKILL.md",
+      "source": "rmyndharis/antigravity-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

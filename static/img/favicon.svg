@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="PichuHouse">
+  <!-- 작은 탭 아이콘(16x16~32x32)에서도 선명하게 보이는 단순화 버전 -->
+  <!-- 피츄 귀 -->
+  <path d="M14 26 L3.5 14 L9 4 L21.5 9.5 L25 21 Z" fill="#262018" stroke="#262018" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M15.8 23.8 L10.5 17.5 L14.5 12.2 L22 18.5 Z" fill="#FFE066"/>
+  <path d="M50 26 L60.5 14 L55 4 L42.5 9.5 L39 21 Z" fill="#262018" stroke="#262018" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M48.2 23.8 L53.5 17.5 L49.5 12.2 L42 18.5 Z" fill="#FFE066"/>
+
+  <!-- 꼭대기 새싹 -->
+  <path d="M32 14 C27 13.5 24.5 9.5 25.5 5.5 C29 5.5 31.8 8.5 32 14 Z" fill="#40C057" stroke="#262018" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M32 14 C36.5 13.5 39 9.8 38.2 6.2 C35 6.2 32.5 8.8 32 14 Z" fill="#69DB7C" stroke="#262018" stroke-width="2.2" stroke-linejoin="round"/>
+
+  <!-- 집 본체 + 처마 -->
+  <path d="M10 29 L32 14.5 L54 29 L54 51.5 Q54 59 46.5 59 L17.5 59 Q10 59 10 51.5 Z"
+        fill="#FFD84D" stroke="#262018" stroke-width="3.4" stroke-linejoin="round"/>
+  <path d="M6.5 31 L32 14.2 L57.5 31"
+        fill="none" stroke="#262018" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M6.5 31 L32 14.2 L57.5 31"
+        fill="none" stroke="#FFA903" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 눈 + 볼터치 + 문 -->
+  <circle cx="22" cy="36.5" r="3.8" fill="#262018"/>
+  <circle cx="42" cy="36.5" r="3.8" fill="#262018"/>
+  <circle cx="15.8" cy="43" r="4.5" fill="#FF758F"/>
+  <circle cx="48.2" cy="43" r="4.5" fill="#FF758F"/>
+  <path d="M26.5 59 L26.5 50.8 A5.5 5.5 0 0 1 37.5 50.8 L37.5 59 Z"
+        fill="#9C5A1A" stroke="#262018" stroke-width="2.8" stroke-linejoin="round"/>
+</svg>
